@@ -4,6 +4,7 @@ import Dashboard from './components/Dashboard';
 import EventModal from './components/EventModal';
 import AdminPanel from './components/AdminPanel';
 import './App.css';
+import { API_BASE } from './config';
 
 const EMPTY_ANOMALY = { dimension: '', subtype: '', pattern: '', description: '' };
 
@@ -21,7 +22,7 @@ function App() {
   const [apiError, setApiError] = useState('');
 
   const fetchEvents = useCallback(() => {
-    fetch('/api/events')
+    fetch(`${API_BASE}/api/events`)
       .then((res) => res.json())
       .then((data) => setEvents(data.events || []))
       .catch((err) => {
@@ -31,7 +32,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    fetch('/api/dimensions')
+    fetch(`${API_BASE}/api/dimensions`)
       .then((res) => res.json())
       .then((data) => {
         setDimensions(data.dimensions || {});
@@ -56,7 +57,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/match', {
+      const response = await fetch(`${API_BASE}/api/match`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -87,7 +88,6 @@ function App() {
     }
   };
 
-  // Markers for matched historical events (flatten coordinates for the Map component)
   const matchMarkers = matches
     .filter((m) => m.coordinates && m.coordinates.lat != null)
     .map((m) => ({
