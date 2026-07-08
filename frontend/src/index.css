@@ -1,0 +1,12 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: #0a0e17;
+  color: #d4d4d4;
+  -webkit-font-smoothing: antialiased;
+}
